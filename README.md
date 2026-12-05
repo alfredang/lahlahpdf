@@ -1,0 +1,113 @@
+<div align="center">
+
+<img src="LahLahPDF/Resources/Assets.xcassets/AppIcon.appiconset/icon_256.png" width="128" alt="LahLah PDF icon">
+
+# LahLah PDF
+
+**Read, edit, combine and sign PDFs on your Mac, and sign from your phone with a QR code.**
+
+[![Download for Mac](https://img.shields.io/badge/Download-macOS%20(.dmg)-1c1b19?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/alfredang/lahlahpdf/releases/latest/download/LahLah-PDF-mac.dmg)
+
+![macOS 14+](https://img.shields.io/badge/macOS-14%2B-e8743b) ![Universal](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-e8743b) ![Notarized](https://img.shields.io/badge/Apple-notarized-1f7a4d) ![Swift](https://img.shields.io/badge/SwiftUI-PDFKit-405ccc)
+
+</div>
+
+## Download
+
+| Platform | Download | Notes |
+|---|---|---|
+| **macOS** 14 Sonoma or later | [**LahLah-PDF-mac.dmg**](https://github.com/alfredang/lahlahpdf/releases/latest/download/LahLah-PDF-mac.dmg) | Universal (Apple silicon + Intel). Signed with Developer ID and notarized by Apple. Open the DMG and drag **LahLah PDF** to **Applications**. |
+| **Windows** | Not available yet | LahLah PDF is a native macOS app (SwiftUI + Apple PDFKit); a Windows version would be a separate build. |
+
+All releases: [github.com/alfredang/lahlahpdf/releases](https://github.com/alfredang/lahlahpdf/releases)
+
+To open every PDF with LahLah PDF: in Finder select any PDF ▸ **Get Info** (⌘I) ▸ *Open with:* **LahLah PDF** ▸ **Change All…**
+
+## About
+
+A native macOS PDF reader and editor (SwiftUI + PDFKit) with phone-to-Mac signing.
+Part of the LahLah family (LahLah Voice, LahLah Video, LahLah Drama): warm sand paper, dark ink,
+one ember accent, light appearance; tokens in `LahLahPDF/Support/Brand.swift`, copied from
+LahLah Voice's `Apps/Shared/Brand.swift`.
+
+## Features
+
+| Area | What it does |
+|---|---|
+| **Read** | Open any PDF, thumbnails sidebar, continuous / single / two-page layouts, zoom, find (⌘F, Return, ‹ › to step through matches), print, password-protected PDFs |
+| **Annotate** | Highlight, underline, strikethrough, add text, sticky notes, freehand drawing, rectangles; colour and line width under **Style** |
+| **Edit** | Click to select an annotation, drag to move, drag the corner dot to resize, Delete to remove, double-click text to edit, full undo/redo (⌘Z / ⇧⌘Z) |
+| **Edit Text** | Select existing text and click **Edit Text**: the words are covered with white and your replacement is placed on top (PDFs store positioned glyphs, not editable paragraphs) |
+| **Pages** | Drag thumbnails to reorder; right-click to rotate, delete, insert a blank page, insert pages from other PDFs, or export a page |
+| **Combine** | File ▸ Combine PDFs… (⇧⌘M): drop or add files, drag into order, **Combine & Save…** |
+| **Lock signatures** | **Export ▸ Export Flattened Copy…** (⇧⌘E): saves a copy with every signature, drawing, text box and highlight burned into the page, so nothing can be moved or deleted. Text stays searchable; the open document stays editable. Links and form fields are not kept in the flattened copy |
+| **Sign** | **Sign** ▸ pick a saved signature ▸ click on the page. New signatures: **Draw on Mac** (trackpad) or **Sign with Phone** (scan the QR code, draw with a finger, tap *Use Signature*) |
+
+### How phone signing works
+1. The Mac starts a one-shot HTTP server on the local network and shows a QR code for
+   `http://<mac-ip>:<port>/sign/<random-token>`.
+2. The phone opens a finger-drawing page served by the Mac and posts the strokes back.
+3. Only requests carrying the 128-bit token are accepted, only one signature is taken, and the
+   server stops when the sheet closes. Nothing leaves your network; no account or cloud service.
+4. The phone and the Mac must be on the **same Wi-Fi**. The first time, macOS may ask to allow
+   local-network access / incoming connections. Click Allow.
+
+### How signatures are stored
+Each signature is saved as vector strokes (JSON) in the app's sandbox container:
+`~/Library/Containers/com.tertiaryinfotech.lahlahpdf/Data/Library/Application Support/LahLahPDF/Signatures/`.
+Manage them from **Sign ▸ Manage Signatures…** (right-click to rename/delete).
+On the page a signature becomes a standard PDF **ink annotation** (vector, readable by Acrobat,
+Preview and browsers). It is an electronic signature image, not a certificate-based digital
+signature (PAdES).
+
+## Release a new DMG
+
+```bash
+./scripts/package_mac.sh      # universal build → Developer ID sign → dist/LahLah-PDF-mac.dmg → notarize → staple
+gh release create vX.Y.Z dist/LahLah-PDF-mac.dmg --title "LahLah PDF X.Y.Z" --notes "…"
+```
+
+The script needs `ASC_KEY_ID` and `ASC_ISSUER_ID` in a local, git-ignored `.env`, the matching
+`~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8`, and the *Developer ID Application* certificate
+in the login keychain. Keep the asset name `LahLah-PDF-mac.dmg` so the
+`releases/latest/download/LahLah-PDF-mac.dmg` link above always serves the newest version.
+Bump `MARKETING_VERSION` in `project.yml` before each release.
+
+## Build from source
+
+Requirements: Xcode 16+ (built with Xcode 27.2), macOS 14+, [XcodeGen](https://github.com/yonaskolb/XcodeGen).
+
+```bash
+xcodegen generate
+xcodebuild -project LahLahPDF.xcodeproj -scheme LahLahPDF -configuration Release -derivedDataPath build/dd build
+ditto "build/dd/Build/Products/Release/LahLah PDF.app" "/Applications/LahLah PDF.app"
+```
+
+`project.yml` is the source of truth; regenerate the Xcode project after adding files.
+The app is sandboxed (`user-selected.read-write`, `network.server`, `print`).
+
+## Layout
+
+```
+project.yml     XcodeGen spec (source of truth for the Xcode project)
+scripts/        package_mac.sh: signed + notarized DMG
+LahLahPDF/
+  App/          app entry, windows, menu commands
+  Document/     PDFFileDocument (ReferenceFileDocument), blank-page factory, PDFFlattener
+  Editor/       EditorModel (all edits + undo), EditorPDFView (mouse tools), toolbar window,
+                page sidebar, text sheet
+  Combine/      Combine PDFs window
+  Signatures/   Signature model + store, Mac signature pad, phone QR sheet,
+                local HTTP server, phone signing page
+  Support/      LahLah brand tokens, ink/text geometry, QR generation, LAN address lookup
+```
+
+---
+
+<div align="center">
+
+[![Download for Mac](https://img.shields.io/badge/Download-macOS%20(.dmg)-1c1b19?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/alfredang/lahlahpdf/releases/latest/download/LahLah-PDF-mac.dmg)
+
+© 2026 Tertiary Infotech Academy Pte Ltd
+
+</div>

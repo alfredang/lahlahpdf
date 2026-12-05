@@ -1,0 +1,38 @@
+#!/bin/zsh
+# Builds a universal (Apple silicon + Intel) Release of LahLah PDF, signs it with the
+# Developer ID certificate, packs dist/LahLah-PDF-mac.dmg, then notarizes and staples it.
+# Needs ASC_KEY_ID and ASC_ISSUER_ID (in ./.env, git-ignored) and the matching
+# ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+ID="Developer ID Application: Alfred Ang (GU9WTSTX9M)"
+if [[ -f .env ]]; then set -a; source ./.env; set +a; fi
+: "${ASC_KEY_ID:?Set ASC_KEY_ID in .env}"
+: "${ASC_ISSUER_ID:?Set ASC_ISSUER_ID in .env}"
+KEY=(--key "$HOME/.appstoreconnect/private_keys/AuthKey_$ASC_KEY_ID.p8" --key-id "$ASC_KEY_ID" --issuer "$ASC_ISSUER_ID")
+
+xcodegen generate >/dev/null
+xcodebuild -project LahLahPDF.xcodeproj -scheme LahLahPDF -configuration Release \
+  -derivedDataPath build/ddr ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO \
+  OTHER_CODE_SIGN_FLAGS="--timestamp" build | grep -E 'error:|BUILD (SUCCEEDED|FAILED)' || true
+
+APP="build/ddr/Build/Products/Release/LahLah PDF.app"
+[[ -d "$APP" ]] || { echo "Build failed: $APP missing"; exit 1; }
+# Notarization needs hardened runtime, a secure timestamp and no debug entitlements.
+codesign --force --options runtime --timestamp \
+  --entitlements LahLahPDF/LahLahPDF.entitlements --sign "$ID" "$APP"
+codesign --verify --deep --strict "$APP"
+lipo -archs "$APP/Contents/MacOS/LahLah PDF"
+
+DMG=dist/LahLah-PDF-mac.dmg
+STAGE=build/dmg
+rm -rf "$STAGE" && mkdir -p "$STAGE" dist
+cp -R "$APP" "$STAGE/"
+ln -s /Applications "$STAGE/Applications"
+hdiutil create -volname "LahLah PDF" -srcfolder "$STAGE" -ov -format UDZO "$DMG" >/dev/null
+codesign --force --sign "$ID" --timestamp "$DMG"
+
+xcrun notarytool submit "$DMG" "${KEY[@]}" --wait
+xcrun stapler staple "$DMG"
+spctl -a -vv -t open --context context:primary-signature "$DMG"
+shasum -a 256 "$DMG"

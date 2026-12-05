@@ -1,0 +1,24 @@
+# Build output
+build/
+dist/
+DerivedData/
+*.dmg
+*.xcuserstate
+xcuserdata/
+.DS_Store
+
+# Secrets and local config (never pushed)
+.env
+.env.*
+*.p8
+*.p12
+*.pem
+*.key
+
+# Distribution archives (rebuildable — never pushed to GitHub)
+*.zip
+
+# Source material the project was derived from — not ours to republish.
+**/reference/
+
+.playwright-mcp/
