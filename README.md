@@ -10,6 +10,10 @@
 
 ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-e8743b) ![Universal](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-e8743b) ![Notarized](https://img.shields.io/badge/Apple-notarized-1f7a4d) ![Swift](https://img.shields.io/badge/SwiftUI-PDFKit-405ccc)
 
+<br>
+
+![LahLah PDF: a signed agreement open with page thumbnails](screenshot.png)
+
 </div>
 
 ## Download
