@@ -22,3 +22,9 @@ xcuserdata/
 **/reference/
 
 .playwright-mcp/
+
+# Windows (Electron) build output and dependencies
+windows/node_modules/
+windows/release/
+windows/app-dist/
+windows/public/pdfjs/

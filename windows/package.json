@@ -1,0 +1,103 @@
+{
+  "name": "lahlah-pdf",
+  "productName": "LahLah PDF",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "LahLah PDF for Windows: read, edit, combine and sign PDFs, and sign from your phone with a QR code.",
+  "author": "Tertiary Infotech Academy Pte Ltd",
+  "license": "UNLICENSED",
+  "main": "app-dist/main.mjs",
+  "dependencies": {
+    "lucide-react": "^1.88.0",
+    "pdf-lib": "^1.17.1",
+    "pdfjs-dist": "^6.5.438",
+    "qrcode": "^1.5.4",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.11",
+    "@types/qrcode": "^1.5.6",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.3.1",
+    "electron": "^45.6.1",
+    "electron-builder": "^26.18.0",
+    "esbuild": "^0.28.2",
+    "playwright-core": "^1.65.2",
+    "typescript": "^7.0.2",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
+  },
+  "homepage": "https://github.com/alfredang/lahlahpdf",
+  "scripts": {
+    "assets": "node scripts/copy-pdfjs.mjs",
+    "typecheck": "tsc --noEmit -p .",
+    "build": "npm run assets && npm run typecheck && vite build && node scripts/build-main.mjs",
+    "start": "npm run build && electron .",
+    "test": "vitest run",
+    "e2e": "npm run build && node tests/e2e.mjs",
+    "dist:win": "npm run build && electron-builder --win --publish never",
+    "icons": "node scripts/make-icons.mjs"
+  },
+  "build": {
+    "appId": "com.tertiaryinfotech.lahlahpdf",
+    "productName": "LahLah PDF",
+    "copyright": "Copyright © 2026 Tertiary Infotech Academy Pte Ltd",
+    "directories": {
+      "output": "release",
+      "buildResources": "resources"
+    },
+    "files": [
+      "dist/**",
+      "app-dist/**",
+      "package.json",
+      "!node_modules/**"
+    ],
+    "asar": true,
+    "npmRebuild": false,
+    "electronFuses": {
+      "runAsNode": false,
+      "enableCookieEncryption": true,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true
+    },
+    "fileAssociations": [
+      {
+        "ext": "pdf",
+        "name": "PDF Document",
+        "description": "PDF document",
+        "role": "Editor",
+        "mimeType": "application/pdf"
+      }
+    ],
+    "win": {
+      "icon": "resources/icon.ico",
+      "target": [
+        {
+          "target": "nsis",
+          "arch": [
+            "x64"
+          ]
+        }
+      ],
+      "artifactName": "LahLah-PDF-windows.${ext}",
+      "legalTrademarks": "LahLah PDF"
+    },
+    "nsis": {
+      "oneClick": true,
+      "perMachine": false,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "shortcutName": "LahLah PDF",
+      "uninstallDisplayName": "LahLah PDF",
+      "deleteAppDataOnUninstall": false,
+      "differentialPackage": false
+    },
+    "publish": null,
+    "executableName": "LahLah PDF"
+  }
+}
