@@ -1,6 +1,7 @@
 import Foundation
 import Network
 import Security
+import dnssd
 
 /// A tiny one-shot HTTP server on the local network. The QR code points the phone at
 /// `http://<mac-ip>:<port>/sign/<token>`; the page lets the user draw with a finger and
@@ -16,9 +17,21 @@ final class PhoneSignatureServer {
 
     var onPageOpened: (() -> Void)?
     var onSignature: (([[CGPoint]]) -> Void)?
+    /// Reports whether macOS lets this app use the local network (Privacy & Security ▸
+    /// Local Network). While it doesn't, the phone's connection is silently refused.
+    /// Called on the main queue whenever the answer changes.
+    var onLocalNetworkAccess: ((Bool) -> Void)?
+
+    /// Bonjour type browsed only to trigger, and detect, macOS local network permission.
+    /// Must be listed under NSBonjourServices in Info.plist.
+    static let bonjourType = "_lahlahpdf._tcp"
 
     let token: String
     private var listener: NWListener?
+    private var browser: NWBrowser?
+    private var probe: NWConnection?
+    private var probeTimer: DispatchSourceTimer?
+    private var lastAccess: Bool?
     private let queue = DispatchQueue(label: "com.tertiaryinfotech.lahlahpdf.phone-signature")
     private var delivered = false
 
@@ -53,6 +66,7 @@ final class PhoneSignatureServer {
             }
             listener.start(queue: queue)
             self.listener = listener
+            requestLocalNetworkAccess()
         } catch {
             completion(.failure(error))
         }
@@ -61,6 +75,80 @@ final class PhoneSignatureServer {
     func stop() {
         listener?.cancel()
         listener = nil
+        browser?.cancel()
+        browser = nil
+        probeTimer?.cancel()
+        probeTimer = nil
+        probe?.cancel()
+        probe = nil
+    }
+
+    /// Since macOS 15, an app may not exchange traffic with other devices on the local
+    /// network until the user allows it, and merely listening never shows the prompt, so the
+    /// phone's request is dropped and the Mac waits forever. Browsing for a Bonjour service
+    /// is local network activity: it shows the "find devices on your local network" prompt
+    /// the first time, and fails with PolicyDenied while access is off.
+    private func requestLocalNetworkAccess() {
+        let parameters = NWParameters()
+        parameters.includePeerToPeer = false
+        let browser = NWBrowser(for: .bonjour(type: Self.bonjourType, domain: nil), using: parameters)
+        browser.stateUpdateHandler = { [weak self] state in
+            switch state {
+            case .waiting(let error), .failed(let error):
+                if case .dns(let code) = error, code == DNSServiceErrorType(kDNSServiceErr_PolicyDenied) {
+                    self?.report(access: false)
+                }
+            default:
+                break
+            }
+        }
+        browser.browseResultsChangedHandler = { _, _ in }
+        browser.start(queue: queue)
+        self.browser = browser
+
+        // A refused phone connection never reaches the listener, so ask directly: a UDP path to
+        // another address on this subnet waits with EPERM (or `.localNetworkDenied`) while access
+        // is off. Re-check every 2 s so the sheet recovers as soon as the user switches it on.
+        let timer = DispatchSource.makeTimerSource(queue: queue)
+        timer.schedule(deadline: .now() + 0.5, repeating: 2)
+        timer.setEventHandler { [weak self] in self?.probeLocalNetwork() }
+        timer.resume()
+        probeTimer = timer
+    }
+
+    private func probeLocalNetwork() {
+        guard let peer = LocalNetwork.peerAddress() else { return }
+        probe?.cancel()
+        let connection = NWConnection(host: NWEndpoint.Host(peer), port: 9, using: .udp)
+        connection.stateUpdateHandler = { [weak self, weak connection] state in
+            guard let self, let connection else { return }
+            switch state {
+            case .ready:
+                self.report(access: true)
+                connection.cancel()
+            case .waiting(let error):
+                // macOS 26 reports a denied local network as EPERM on a "satisfied" path;
+                // older releases use the path's unsatisfied reason instead.
+                if case .posix(.EPERM) = error {
+                    self.report(access: false)
+                } else if connection.currentPath?.unsatisfiedReason == .localNetworkDenied {
+                    self.report(access: false)
+                }
+                connection.cancel()
+            case .failed:
+                connection.cancel()
+            default:
+                break
+            }
+        }
+        connection.start(queue: queue)
+        probe = connection
+    }
+
+    private func report(access: Bool) {
+        guard access != lastAccess else { return }
+        lastAccess = access
+        DispatchQueue.main.async { self.onLocalNetworkAccess?(access) }
     }
 
     // MARK: - Connections

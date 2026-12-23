@@ -7,14 +7,19 @@ struct PhoneSignatureView: View {
     let onCancel: () -> Void
 
     private enum Status: Equatable {
-        case starting, waiting, phoneConnected
+        case starting, waiting, phoneConnected, blocked
         case failed(String)
     }
+
+    private static let localNetworkSettings =
+        URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_LocalNetwork")!
 
     @State private var server = PhoneSignatureServer()
     @State private var url: URL?
     @State private var status: Status = .starting
     @State private var name = "Phone signature"
+    /// Set when the phone hasn't opened the page after a while, to show what to check.
+    @State private var slowToConnect = false
 
     var body: some View {
         VStack(spacing: 14) {
@@ -67,9 +72,20 @@ struct PhoneSignatureView: View {
         case .starting:
             Label("Starting…", systemImage: "hourglass").foregroundStyle(Brand.muted)
         case .waiting:
-            HStack(spacing: 8) {
-                ProgressView().controlSize(.small)
-                Text("Waiting for your phone…").foregroundStyle(Brand.muted)
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Waiting for your phone…").foregroundStyle(Brand.muted)
+                }
+                if slowToConnect {
+                    Text("Page not opening on your phone? Check both are on the same Wi‑Fi, and that LahLah PDF is switched on in System Settings ▸ Privacy & Security ▸ Local Network.")
+                        .font(.callout)
+                        .foregroundStyle(Brand.muted)
+                        .multilineTextAlignment(.center)
+                        .frame(maxWidth: 460)
+                    Button("Open Local Network Settings") { NSWorkspace.shared.open(Self.localNetworkSettings) }
+                        .buttonStyle(CardButtonStyle())
+                }
             }
         case .phoneConnected:
             HStack(spacing: 8) {
@@ -77,6 +93,20 @@ struct PhoneSignatureView: View {
                 Text("Phone connected. Sign on your phone, then tap “Use Signature”.")
             }
             .foregroundStyle(Brand.emberInk)
+        case .blocked:
+            VStack(spacing: 8) {
+                Label("macOS is blocking LahLah PDF from your local network, so your phone can't reach this Mac.",
+                      systemImage: "exclamationmark.triangle.fill")
+                    .foregroundStyle(.red)
+                    .multilineTextAlignment(.center)
+                Text("Turn on LahLah PDF in System Settings ▸ Privacy & Security ▸ Local Network. This message clears by itself once it's on; then scan the code.")
+                    .font(.callout)
+                    .foregroundStyle(Brand.muted)
+                    .multilineTextAlignment(.center)
+                Button("Open Local Network Settings") { NSWorkspace.shared.open(Self.localNetworkSettings) }
+                    .buttonStyle(CardButtonStyle())
+            }
+            .frame(maxWidth: 460)
         case .failed(let message):
             Label(message, systemImage: "exclamationmark.triangle.fill")
                 .foregroundStyle(.red)
@@ -87,6 +117,13 @@ struct PhoneSignatureView: View {
 
     private func start() {
         server.onPageOpened = { status = .phoneConnected }
+        server.onLocalNetworkAccess = { allowed in
+            if !allowed, status == .waiting || status == .starting {
+                status = .blocked
+            } else if allowed, status == .blocked {
+                status = url == nil ? .starting : .waiting
+            }
+        }
         server.onSignature = { strokes in
             let title = name.trimmingCharacters(in: .whitespaces)
             if let signature = Signature.make(name: title.isEmpty ? "Phone signature" : title,
@@ -99,7 +136,8 @@ struct PhoneSignatureView: View {
             switch result {
             case .success(let link):
                 url = link
-                status = .waiting
+                if status == .starting { status = .waiting }
+                DispatchQueue.main.asyncAfter(deadline: .now() + 20) { slowToConnect = true }
             case .failure(let error):
                 status = .failed(error.localizedDescription)
             }

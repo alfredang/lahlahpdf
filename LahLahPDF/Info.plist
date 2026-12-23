@@ -41,6 +41,10 @@
 	<string>$(MACOSX_DEPLOYMENT_TARGET)</string>
 	<key>NSHumanReadableCopyright</key>
 	<string>© 2026 Tertiary Infotech Academy</string>
+	<key>NSBonjourServices</key>
+	<array>
+		<string>_lahlahpdf._tcp</string>
+	</array>
 	<key>NSLocalNetworkUsageDescription</key>
 	<string>LahLah PDF shows a QR code so you can draw your signature on your phone. Your phone sends the signature straight to this Mac over your Wi-Fi network.</string>
 </dict>

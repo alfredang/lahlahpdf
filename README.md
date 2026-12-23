@@ -55,14 +55,15 @@ LahLah Voice's `Apps/Shared/Brand.swift`.
 | **Pages** | Drag thumbnails to reorder; right-click to rotate, delete, insert a blank page, insert pages from other PDFs, or export a page |
 | **Combine** | File ▸ Combine PDFs… (⇧⌘M): drop or add files, drag into order, **Combine & Save…** |
 | **Lock signatures** | **Export ▸ Export Flattened Copy…** (⇧⌘E): saves a copy with every signature, drawing, text box and highlight burned into the page, so nothing can be moved or deleted. Text stays searchable; the open document stays editable. Links and form fields are not kept in the flattened copy |
-| **Sign** | **Sign** ▸ pick a saved signature ▸ click on the page. New signatures: **Draw on Mac** (trackpad) or **Sign with Phone** (scan the QR code, draw with a finger, tap *Use Signature*) |
+| **Sign** | **Sign** ▸ pick a saved signature ▸ click on the page (also on top of form fields). New signatures: **Draw on Mac** (trackpad) or **Sign with Phone** (scan the QR code, draw with a finger, tap *Use Signature*) |
 
 ### How phone signing works
 1. The Mac starts a one-shot HTTP server on the local network and shows a QR code for
    `http://<mac-ip>:<port>/sign/<random-token>`.
 2. The phone opens a finger-drawing page served by the Mac and posts the strokes back.
 3. Only requests carrying the 128-bit token are accepted, only one signature is taken, and the
-   server stops when the sheet closes. Nothing leaves your network; no account or cloud service.
+   server stops when the sheet closes. If macOS is blocking local-network access, the sheet says so
+   and opens the right settings page. Nothing leaves your network; no account or cloud service.
 4. The phone and the computer must be on the **same Wi-Fi**. The first time, macOS may ask to allow
    local-network access / incoming connections, and Windows Defender Firewall may ask to allow
    **LahLah PDF**: allow it on **Private networks**.
@@ -92,6 +93,9 @@ The script needs `ASC_KEY_ID` and `ASC_ISSUER_ID` in a local, git-ignored `.env`
 in the login keychain. Keep the asset name `LahLah-PDF-mac.dmg` so the
 `releases/latest/download/LahLah-PDF-mac.dmg` link above always serves the newest version.
 Bump `MARKETING_VERSION` in `project.yml` before each release.
+
+To change the app icon, edit `scripts/icon/make_icon.swift`, run `swift scripts/icon/make_icon.swift`,
+then `npm run icons` in `windows/` so both apps share it.
 
 ## Release a new Windows installer
 
@@ -131,13 +135,13 @@ ditto "build/dd/Build/Products/Release/LahLah PDF.app" "/Applications/LahLah PDF
 ```
 
 `project.yml` is the source of truth; regenerate the Xcode project after adding files.
-The app is sandboxed (`user-selected.read-write`, `network.server`, `print`).
+The app is sandboxed (`user-selected.read-write`, `network.server`, `network.client` for the local-network check, `print`).
 
 ## Layout
 
 ```
 project.yml     XcodeGen spec (source of truth for the Xcode project)
-scripts/        package_mac.sh: signed + notarized DMG
+scripts/        package_mac.sh: signed + notarized DMG; icon/make_icon.swift: draws the app icon
 LahLahPDF/
   App/          app entry, windows, menu commands
   Document/     PDFFileDocument (ReferenceFileDocument), blank-page factory, PDFFlattener

@@ -44,10 +44,57 @@ final class EditorPDFView: PDFView {
 
     func toolDidChange() {
         if let tool = editor?.tool, !tool.isMarkup, tool != .select { clearSelection() }
+        if editor?.tool.usesCrosshair == true {
+            // A form field still being typed in owns the keyboard and the next click, so the
+            // signature would go into the box instead of on top of the page. End that editing
+            // now, and again once the signature sheet has finished closing.
+            endFormFieldEditing()
+            DispatchQueue.main.asyncAfter(deadline: .now() + 0.35) { [weak self] in
+                if self?.editor?.tool.usesCrosshair == true { self?.endFormFieldEditing() }
+            }
+        }
         window?.invalidateCursorRects(for: self)
     }
 
+    private func endFormFieldEditing() {
+        guard let window, window.firstResponder !== self else { return }
+        if !window.makeFirstResponder(self) {
+            window.endEditing(for: nil)
+            window.makeFirstResponder(self)
+        }
+    }
+
     // MARK: - Mouse
+
+    /// PDFKit puts a live text field over every form field (AcroForm widget), and those
+    /// fields swallow clicks before `mouseDown` here ever runs. While a tool that places
+    /// something is active (signature, text, note, draw, rectangle), or when the click is
+    /// on one of our own annotations, take the click ourselves; otherwise form fields,
+    /// links and scrollers keep working normally.
+    override func hitTest(_ point: NSPoint) -> NSView? {
+        guard let hit = super.hitTest(point) else { return nil }
+        guard hit !== self, let editor, !editor.isLocked, !(hit is NSScroller) else { return hit }
+        if editor.tool.usesCrosshair { return self }
+        guard editor.tool == .select else { return hit }
+
+        let local = superview.map { convert(point, from: $0) } ?? point
+        guard let page = page(for: local, nearest: false) else { return hit }
+        if let selected = editor.selectedAnnotation, selected.page === page,
+           selected.isResizableInLahLah, isOnResizeHandle(local, of: selected, on: page) {
+            return self
+        }
+        if let ann = page.annotation(at: convert(local, to: page)), ann.isEditableInLahLah { return self }
+        return hit
+    }
+
+    /// When `hitTest` claims the event, scrolling must still reach the scroll view inside.
+    override func scrollWheel(with event: NSEvent) {
+        if let scrollView = documentView?.enclosingScrollView {
+            scrollView.scrollWheel(with: event)
+        } else {
+            super.scrollWheel(with: event)
+        }
+    }
 
     override func mouseDown(with event: NSEvent) {
         guard let editor, !editor.isLocked else { super.mouseDown(with: event); return }
