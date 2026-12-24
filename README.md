@@ -31,11 +31,15 @@ To open every PDF with LahLah PDF:
 
 ## About
 
-A PDF reader and editor with phone-to-computer signing, in two builds that share one design and one
-signature format:
+A PDF reader, editor and signer for Mac, Windows, iPhone, iPad and Android. The builds share one design
+and save the same standard PDF annotations; the Mac and Windows versions also share one signature format
+and can take a signature from your phone:
 - **macOS**: native SwiftUI + Apple PDFKit (`LahLahPDF/`).
 - **Windows**: Electron + React, Mozilla pdf.js to render and pdf-lib to write (`windows/`), packaged
   like LahLah Drama with electron-builder as an NSIS installer.
+- **iPhone and iPad** (iOS 17+): native SwiftUI + PDFKit (`LahLahPDFMobile/`), sharing the PDF engine in
+  `LahLahPDF/Document` and `LahLahPDF/Editor` with the Mac app. Not on the App Store yet.
+- **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own project. Not on Google Play yet.
 
 Annotations are saved as standard PDF annotations (ink, highlight, underline, strikeout, free text,
 note, square), so a file signed on one platform opens and stays editable on the other, and in Acrobat,
@@ -168,3 +172,15 @@ windows/        Windows app (Electron + React + pdf.js + pdf-lib)
 © 2026 Tertiary Infotech Academy Pte Ltd
 
 </div>
+
+## iPhone and iPad app
+
+```bash
+xcodegen generate
+# unit tests and the signing flow, on a simulator (xcrun simctl list devices)
+xcodebuild test -project LahLahPDF.xcodeproj -scheme LahLahPDFMobile -destination 'id=<simulator id>' ARCHS=arm64
+# signed .ipa for App Store Connect, in build/appstore/export
+scripts/archive-ios.sh
+```
+
+Store text is in `store/app-store.json`, screenshots in `store/screenshots/`, and release notes in `CHANGELOG.md`.

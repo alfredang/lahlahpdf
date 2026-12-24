@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import PDFKit
 
 enum Smoothing {
@@ -102,7 +106,7 @@ enum InkFactory {
         let s = (text.isEmpty ? " " : text) as NSString
         let r = s.boundingRect(with: CGSize(width: 1000, height: 10000),
                                options: [.usesLineFragmentOrigin, .usesFontLeading],
-                               attributes: [.font: font])
+                               attributes: [.font: font], context: nil)
         return CGSize(width: ceil(r.width) + 12, height: ceil(r.height) + 8)
     }
 

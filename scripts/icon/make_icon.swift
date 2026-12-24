@@ -6,7 +6,7 @@ import UniformTypeIdentifiers
 // as LahLah Plan, Voice and Video), with only a PDF page in the centre.
 //
 // Usage (from the repo root): swift scripts/icon/make_icon.swift
-// Writes every Mac size into the asset catalog. Then run `npm run icons` in windows/.
+// Writes every Mac size and the iPhone/iPad icon into the asset catalogs. Then run `npm run icons` in windows/.
 
 let space = CGColorSpace(name: CGColorSpace.sRGB)!
 func color(_ r: CGFloat, _ g: CGFloat, _ b: CGFloat, _ a: CGFloat = 1) -> CGColor {
@@ -16,24 +16,33 @@ let ink = color(0.11, 0.106, 0.098)
 let ember = color(0.91, 0.455, 0.231)
 let white = color(1, 1, 1)
 
-func render(size: Int) -> CGImage {
+/// `layer` leaves out the paper and shrinks the art into Android's adaptive-icon safe area.
+func render(size: Int, rounded: Bool = true, layer: Bool = false) -> CGImage {
+    let alpha: CGImageAlphaInfo = rounded || layer ? .premultipliedLast : .noneSkipLast
     let context = CGContext(data: nil, width: size, height: size, bitsPerComponent: 8, bytesPerRow: 0,
-                            space: space, bitmapInfo: CGImageAlphaInfo.premultipliedLast.rawValue)!
+                            space: space, bitmapInfo: alpha.rawValue)!
     // Everything is drawn on a 1024 grid, origin at the bottom left.
     context.scaleBy(x: CGFloat(size) / 1024, y: CGFloat(size) / 1024)
 
     // macOS icon grid: 824pt shape centred in the 1024pt canvas.
-    context.addPath(CGPath(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824),
-                           cornerWidth: 185, cornerHeight: 185, transform: nil))
-    context.clip()
+    if rounded {
+        context.addPath(CGPath(roundedRect: CGRect(x: 100, y: 100, width: 824, height: 824),
+                               cornerWidth: 185, cornerHeight: 185, transform: nil))
+        context.clip()
+    }
     let paper = CGGradient(colorsSpace: space,
                            colors: [color(0.985, 0.978, 0.958), color(0.925, 0.912, 0.878)] as CFArray,
                            locations: [0, 1])!
-    context.drawLinearGradient(paper, start: CGPoint(x: 0, y: 1024), end: CGPoint(x: 1024, y: 0), options: [])
+    if !layer {
+        context.drawLinearGradient(paper, start: CGPoint(x: 0, y: 1024), end: CGPoint(x: 1024, y: 0), options: [])
+    }
 
-    context.translateBy(x: 512, y: 512)
-    context.scaleBy(x: 0.8, y: 0.8)
-    context.translateBy(x: -512, y: -512)
+    if rounded || layer {
+        let shrink = layer ? 0.74 : 0.8
+        context.translateBy(x: 512, y: 512)
+        context.scaleBy(x: shrink, y: shrink)
+        context.translateBy(x: -512, y: -512)
+    }
 
     let centre = CGPoint(x: 512, y: 512)
     let radius: CGFloat = 390
@@ -103,11 +112,23 @@ func render(size: Int) -> CGImage {
     return context.makeImage()!
 }
 
-for size in [16, 32, 64, 128, 256, 512, 1024] {
-    let path = "LahLahPDF/Resources/Assets.xcassets/AppIcon.appiconset/icon_\(size).png"
+func write(_ image: CGImage, to path: String) {
     let destination = CGImageDestinationCreateWithURL(URL(fileURLWithPath: path) as CFURL,
                                                       UTType.png.identifier as CFString, 1, nil)!
-    CGImageDestinationAddImage(destination, render(size: size), nil)
+    CGImageDestinationAddImage(destination, image, nil)
     CGImageDestinationFinalize(destination)
     print("Wrote \(path)")
+}
+
+for size in [16, 32, 64, 128, 256, 512, 1024] {
+    write(render(size: size), to: "LahLahPDF/Resources/Assets.xcassets/AppIcon.appiconset/icon_\(size).png")
+}
+// The iPhone and iPad icon is an opaque square; iOS rounds it.
+write(render(size: 1024, rounded: false), to: "LahLahPDFMobile/Resources/Assets.xcassets/AppIcon.appiconset/icon-1024.png")
+
+// The Android app lives in its own project next to this one.
+let android = "../../Android/lahlahpdfapp"
+if FileManager.default.fileExists(atPath: android) {
+    write(render(size: 432, rounded: false, layer: true), to: "\(android)/app/src/main/res/drawable-nodpi/ic_launcher_foreground.png")
+    write(render(size: 512, rounded: false), to: "\(android)/store/play-icon-512.png")
 }

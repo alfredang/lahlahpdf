@@ -1,4 +1,8 @@
+#if os(macOS)
 import AppKit
+#else
+import UIKit
+#endif
 import PDFKit
 
 /// Writes a copy of a PDF with every annotation (signatures, drawings, text, highlights)
@@ -27,13 +31,21 @@ enum PDFFlattener {
             let boxData = Data(bytes: &mediaBox, count: MemoryLayout<CGRect>.size)
             context.beginPDFPage([kCGPDFContextMediaBox: boxData] as CFDictionary)
 
+            #if os(macOS)
             NSGraphicsContext.saveGraphicsState()
             NSGraphicsContext.current = NSGraphicsContext(cgContext: context, flipped: false)
+            #else
+            UIGraphicsPushContext(context)
+            #endif
             context.saveGState()
             // draw(with:to:) applies the crop-box origin and the page rotation itself.
             page.draw(with: .cropBox, to: context)
             context.restoreGState()
+            #if os(macOS)
             NSGraphicsContext.restoreGraphicsState()
+            #else
+            UIGraphicsPopContext()
+            #endif
 
             context.endPDFPage()
         }

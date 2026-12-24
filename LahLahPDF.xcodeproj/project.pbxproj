@@ -7,42 +7,91 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		009F93730468D0087B9FD76C /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344E04735976DF16E6EF57D9 /* Geometry.swift */; };
+		0BB31BC3070EF14358BEA0B8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F22CACE20DADDFB16CC656 /* LibraryView.swift */; };
 		19D1DEF7EE21D7A5EB65500E /* TextAnnotationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B577D2F01AEC60DD807BE1 /* TextAnnotationSheet.swift */; };
+		1D0716B01AADF9BAB1EB96DA /* SigningUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93656F0115AD282155314BD /* SigningUITests.swift */; };
+		1E587A58A0FDDCCA6368382D /* EditorPDFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DA2E224725A4117CCB7E71 /* EditorPDFView.swift */; };
+		28AAF619168B906C9A570D15 /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECEBC18420365B1FF45A77FA /* EditorModel.swift */; };
 		2D4428AB9952FEAC07B11173 /* PhoneSignatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 23F341D7A8810F0EE6C68C39 /* PhoneSignatureView.swift */; };
 		358853010BF7B00BD9ED8F78 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 1B8DBA919509709CB5C2280E /* Assets.xcassets */; };
 		44941C2C93433DBBF0466CD9 /* SignatureLibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFE41C2ACC1157E0517202BC /* SignatureLibraryView.swift */; };
 		44B1CE250070762B6C542CCF /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344E04735976DF16E6EF57D9 /* Geometry.swift */; };
 		4ADC5B1B45DD6150A5FE1AED /* Signature.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531DC4C14BAA69D9FD4B40B /* Signature.swift */; };
+		51863350A85C634A68119FC5 /* PDFFileDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F76C5DAA6CFF0E803E54A0 /* PDFFileDocument.swift */; };
+		5697206B6560E1F8BA6D11A2 /* InfoViews.swift in Sources */ = {isa = PBXBuildFile; fileRef = E01EB9107A8BEEA0A8CAF97D /* InfoViews.swift */; };
+		57537D5144FC31E2B33BD387 /* LahLahPDFMobileApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 060F7030291D8BE7B25B1660 /* LahLahPDFMobileApp.swift */; };
 		607C379699F7AA0F5A06C1BC /* PageSidebar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FF2274C1188DAB02969B5D1 /* PageSidebar.swift */; };
 		635B77CF0480E295BDE07041 /* QRCode.swift in Sources */ = {isa = PBXBuildFile; fileRef = B7D69F929F9D52C0CEF6716E /* QRCode.swift */; };
 		696B6710D12F2AC1B07AA29F /* SignaturePadView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 20C562E3314C6BFEC9A65FE0 /* SignaturePadView.swift */; };
 		6BBCA417CC7F79A820A8B84A /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF5670E36CCDE9A136D3F28 /* Brand.swift */; };
 		6FD3B151E0710B8378345D1C /* EditorModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = ECEBC18420365B1FF45A77FA /* EditorModel.swift */; };
+		70026087AC9642013ED0D0DD /* LibraryStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 10DB8311C286000B497B387A /* LibraryStore.swift */; };
+		7BC654F4FAC581E531F265C2 /* PDFFlattener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC99E77F99A4794AB8CBDDD /* PDFFlattener.swift */; };
 		7BF8195739BF8835AFDF1B38 /* CombineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94ACD00ED1A8B07520EBD220 /* CombineView.swift */; };
+		875CBFB193D179FFF3523DCE /* Signature.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531DC4C14BAA69D9FD4B40B /* Signature.swift */; };
+		8F8D983F470042057088696A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 22D1614A7181DA2235570BCF /* PrivacyInfo.xcprivacy */; };
 		970EE25D068DD82A98E87A21 /* LahLahPDFApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76509B206509DDE4B6EB1209 /* LahLahPDFApp.swift */; };
+		A260AAD7F04C02611A86E61C /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF5670E36CCDE9A136D3F28 /* Brand.swift */; };
 		A6D0245A47F7F3186EA80EF2 /* PhoneSignaturePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B923721D4EF0ABBC269068F /* PhoneSignaturePage.swift */; };
+		B0C360E90DF81E0704320DE9 /* SignaturesScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 441CDE563D735AF281504409 /* SignaturesScreen.swift */; };
+		B3F279BFED817859ADAD7FA3 /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = 696A604A20F75157572BFFC3 /* Assets.xcassets */; };
 		B6011979E6637D0BEDEB2C77 /* EditorPDFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7770A65D48552262AC3015B0 /* EditorPDFView.swift */; };
 		C94AD3074C409CC8B48AF24B /* PDFFileDocument.swift in Sources */ = {isa = PBXBuildFile; fileRef = 31F76C5DAA6CFF0E803E54A0 /* PDFFileDocument.swift */; };
+		CB4AFD5C29C622A638AA09D4 /* AppKitNames.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E345FB518E489430B86C4D /* AppKitNames.swift */; };
+		DBD8ED51BCA628AF6DBCCFC3 /* EditorScreen.swift in Sources */ = {isa = PBXBuildFile; fileRef = 742018ADFB45ED6B1459617D /* EditorScreen.swift */; };
+		DCCA4BD9C7005DE9AD36BA08 /* EditingTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84FAC21A5FD825B82C1B8887 /* EditingTests.swift */; };
 		DCF74F89DE3735C5B2D17A22 /* PhoneSignatureServer.swift in Sources */ = {isa = PBXBuildFile; fileRef = 777B48C2CA6B1B2A3FDDB8EA /* PhoneSignatureServer.swift */; };
 		E56AE3BC7D759964F1B257A0 /* DocumentWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = C08ECF75BE295FD48B88D4A6 /* DocumentWindow.swift */; };
 		F207E998477A8503517EDB99 /* PDFFlattener.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8DC99E77F99A4794AB8CBDDD /* PDFFlattener.swift */; };
 		FDEC20EF273E055C1F6629A1 /* LocalNetwork.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF39BA4D108C803157E54D8D /* LocalNetwork.swift */; };
 /* End PBXBuildFile section */
 
+/* Begin PBXContainerItemProxy section */
+		94A6C1A79C107CA5C261C31C /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 93C860D176446C906354FEA5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AABD2FA5BB702856D6BCE3C4;
+			remoteInfo = LahLahPDFMobile;
+		};
+		DAF0A50E3A605E277172C3ED /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 93C860D176446C906354FEA5 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = AABD2FA5BB702856D6BCE3C4;
+			remoteInfo = LahLahPDFMobile;
+		};
+/* End PBXContainerItemProxy section */
+
 /* Begin PBXFileReference section */
+		060F7030291D8BE7B25B1660 /* LahLahPDFMobileApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LahLahPDFMobileApp.swift; sourceTree = "<group>"; };
+		10DB8311C286000B497B387A /* LibraryStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryStore.swift; sourceTree = "<group>"; };
 		15B577D2F01AEC60DD807BE1 /* TextAnnotationSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TextAnnotationSheet.swift; sourceTree = "<group>"; };
 		1B8DBA919509709CB5C2280E /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		20C562E3314C6BFEC9A65FE0 /* SignaturePadView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignaturePadView.swift; sourceTree = "<group>"; };
+		22D1614A7181DA2235570BCF /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
 		23F341D7A8810F0EE6C68C39 /* PhoneSignatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSignatureView.swift; sourceTree = "<group>"; };
 		31F76C5DAA6CFF0E803E54A0 /* PDFFileDocument.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFFileDocument.swift; sourceTree = "<group>"; };
 		344E04735976DF16E6EF57D9 /* Geometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Geometry.swift; sourceTree = "<group>"; };
+		441CDE563D735AF281504409 /* SignaturesScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SignaturesScreen.swift; sourceTree = "<group>"; };
+		51F22CACE20DADDFB16CC656 /* LibraryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LibraryView.swift; sourceTree = "<group>"; };
+		5F48CA0B0818759475F61642 /* LahLahPDFMobileTests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LahLahPDFMobileTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		696A604A20F75157572BFFC3 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		6B923721D4EF0ABBC269068F /* PhoneSignaturePage.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSignaturePage.swift; sourceTree = "<group>"; };
+		711AB0030467299258C34E8E /* LahLahPDFMobile.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = LahLahPDFMobile.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		742018ADFB45ED6B1459617D /* EditorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorScreen.swift; sourceTree = "<group>"; };
 		76509B206509DDE4B6EB1209 /* LahLahPDFApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LahLahPDFApp.swift; sourceTree = "<group>"; };
 		7770A65D48552262AC3015B0 /* EditorPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPDFView.swift; sourceTree = "<group>"; };
 		777B48C2CA6B1B2A3FDDB8EA /* PhoneSignatureServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSignatureServer.swift; sourceTree = "<group>"; };
+		84D23179FD1EA249BBC37A01 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
+		84FAC21A5FD825B82C1B8887 /* EditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditingTests.swift; sourceTree = "<group>"; };
+		88DA2E224725A4117CCB7E71 /* EditorPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPDFView.swift; sourceTree = "<group>"; };
 		8DC99E77F99A4794AB8CBDDD /* PDFFlattener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PDFFlattener.swift; sourceTree = "<group>"; };
 		8FF2274C1188DAB02969B5D1 /* PageSidebar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PageSidebar.swift; sourceTree = "<group>"; };
+		93E345FB518E489430B86C4D /* AppKitNames.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppKitNames.swift; sourceTree = "<group>"; };
 		94ACD00ED1A8B07520EBD220 /* CombineView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CombineView.swift; sourceTree = "<group>"; };
+		A93656F0115AD282155314BD /* SigningUITests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SigningUITests.swift; sourceTree = "<group>"; };
 		B451CA0B8DECEF59FA76054E /* LahLahPDF.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = LahLahPDF.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		B7D69F929F9D52C0CEF6716E /* QRCode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = QRCode.swift; sourceTree = "<group>"; };
 		BDF5670E36CCDE9A136D3F28 /* Brand.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Brand.swift; sourceTree = "<group>"; };
@@ -50,6 +99,8 @@
 		C08ECF75BE295FD48B88D4A6 /* DocumentWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DocumentWindow.swift; sourceTree = "<group>"; };
 		C563DB0F5BA954CD09131EC6 /* LahLahPDF.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LahLahPDF.entitlements; sourceTree = "<group>"; };
 		D531DC4C14BAA69D9FD4B40B /* Signature.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Signature.swift; sourceTree = "<group>"; };
+		D646640F189A2CF34B25D3B1 /* LahLahPDFMobileUITests.xctest */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.cfbundle; path = LahLahPDFMobileUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		E01EB9107A8BEEA0A8CAF97D /* InfoViews.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = InfoViews.swift; sourceTree = "<group>"; };
 		ECEBC18420365B1FF45A77FA /* EditorModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorModel.swift; sourceTree = "<group>"; };
 		EF39BA4D108C803157E54D8D /* LocalNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNetwork.swift; sourceTree = "<group>"; };
 		F596D25D27945A7226DA61E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
@@ -81,6 +132,37 @@
 			path = Signatures;
 			sourceTree = "<group>";
 		};
+		413B72A4BAE41665FD2722CC /* LahLahPDFMobile */ = {
+			isa = PBXGroup;
+			children = (
+				84D23179FD1EA249BBC37A01 /* Info.plist */,
+				49D32F1739883581376EDD62 /* App */,
+				6D3832492F887FEF0F74E566 /* Editor */,
+				5B27A2ACEFC85CC86CF7B971 /* Library */,
+				AC26805834348ABBD9109967 /* Resources */,
+				42450F393D7AEDA3D8F2403D /* Signatures */,
+			);
+			path = LahLahPDFMobile;
+			sourceTree = "<group>";
+		};
+		42450F393D7AEDA3D8F2403D /* Signatures */ = {
+			isa = PBXGroup;
+			children = (
+				441CDE563D735AF281504409 /* SignaturesScreen.swift */,
+			);
+			path = Signatures;
+			sourceTree = "<group>";
+		};
+		49D32F1739883581376EDD62 /* App */ = {
+			isa = PBXGroup;
+			children = (
+				93E345FB518E489430B86C4D /* AppKitNames.swift */,
+				E01EB9107A8BEEA0A8CAF97D /* InfoViews.swift */,
+				060F7030291D8BE7B25B1660 /* LahLahPDFMobileApp.swift */,
+			);
+			path = App;
+			sourceTree = "<group>";
+		};
 		4D995A83B2BC056E00D91612 /* Document */ = {
 			isa = PBXGroup;
 			children = (
@@ -90,10 +172,22 @@
 			path = Document;
 			sourceTree = "<group>";
 		};
+		5B27A2ACEFC85CC86CF7B971 /* Library */ = {
+			isa = PBXGroup;
+			children = (
+				10DB8311C286000B497B387A /* LibraryStore.swift */,
+				51F22CACE20DADDFB16CC656 /* LibraryView.swift */,
+			);
+			path = Library;
+			sourceTree = "<group>";
+		};
 		5BAA32122D7B43CB72EFED09 = {
 			isa = PBXGroup;
 			children = (
 				5E61A9829274DE9006A7943F /* LahLahPDF */,
+				413B72A4BAE41665FD2722CC /* LahLahPDFMobile */,
+				78B77804AA38F41F959815EF /* LahLahPDFMobileTests */,
+				6F615C88E99C98A318D0645D /* LahLahPDFMobileUITests */,
 				8A0830612E4CC53C4081BF67 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -114,10 +208,38 @@
 			path = LahLahPDF;
 			sourceTree = "<group>";
 		};
+		6D3832492F887FEF0F74E566 /* Editor */ = {
+			isa = PBXGroup;
+			children = (
+				88DA2E224725A4117CCB7E71 /* EditorPDFView.swift */,
+				742018ADFB45ED6B1459617D /* EditorScreen.swift */,
+			);
+			path = Editor;
+			sourceTree = "<group>";
+		};
+		6F615C88E99C98A318D0645D /* LahLahPDFMobileUITests */ = {
+			isa = PBXGroup;
+			children = (
+				A93656F0115AD282155314BD /* SigningUITests.swift */,
+			);
+			path = LahLahPDFMobileUITests;
+			sourceTree = "<group>";
+		};
+		78B77804AA38F41F959815EF /* LahLahPDFMobileTests */ = {
+			isa = PBXGroup;
+			children = (
+				84FAC21A5FD825B82C1B8887 /* EditingTests.swift */,
+			);
+			path = LahLahPDFMobileTests;
+			sourceTree = "<group>";
+		};
 		8A0830612E4CC53C4081BF67 /* Products */ = {
 			isa = PBXGroup;
 			children = (
 				B451CA0B8DECEF59FA76054E /* LahLahPDF.app */,
+				711AB0030467299258C34E8E /* LahLahPDFMobile.app */,
+				5F48CA0B0818759475F61642 /* LahLahPDFMobileTests.xctest */,
+				D646640F189A2CF34B25D3B1 /* LahLahPDFMobileUITests.xctest */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -136,6 +258,15 @@
 				76509B206509DDE4B6EB1209 /* LahLahPDFApp.swift */,
 			);
 			path = App;
+			sourceTree = "<group>";
+		};
+		AC26805834348ABBD9109967 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				696A604A20F75157572BFFC3 /* Assets.xcassets */,
+				22D1614A7181DA2235570BCF /* PrivacyInfo.xcprivacy */,
+			);
+			path = Resources;
 			sourceTree = "<group>";
 		};
 		ADB4ADE0A37DA671F9EA1F03 /* Combine */ = {
@@ -178,6 +309,60 @@
 			productReference = B451CA0B8DECEF59FA76054E /* LahLahPDF.app */;
 			productType = "com.apple.product-type.application";
 		};
+		AABD2FA5BB702856D6BCE3C4 /* LahLahPDFMobile */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 4CC9224CA19EC1C0F3ABBD88 /* Build configuration list for PBXNativeTarget "LahLahPDFMobile" */;
+			buildPhases = (
+				36CF9D6CA95F6C0355AB7E62 /* Sources */,
+				F9A47044FEACC8482315B3CA /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = LahLahPDFMobile;
+			packageProductDependencies = (
+			);
+			productName = LahLahPDFMobile;
+			productReference = 711AB0030467299258C34E8E /* LahLahPDFMobile.app */;
+			productType = "com.apple.product-type.application";
+		};
+		BE3DFB25A3EEB31E753CBDC8 /* LahLahPDFMobileUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 5DDB428F46E35E28DF2B5735 /* Build configuration list for PBXNativeTarget "LahLahPDFMobileUITests" */;
+			buildPhases = (
+				B7FC6083821AFC4738D281D6 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				35E32A548129446E4D811DAA /* PBXTargetDependency */,
+			);
+			name = LahLahPDFMobileUITests;
+			packageProductDependencies = (
+			);
+			productName = LahLahPDFMobileUITests;
+			productReference = D646640F189A2CF34B25D3B1 /* LahLahPDFMobileUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		F7E2B375408B4ED27E55569D /* LahLahPDFMobileTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E13293704141C2017EF56766 /* Build configuration list for PBXNativeTarget "LahLahPDFMobileTests" */;
+			buildPhases = (
+				DD1E7CF91AF6E13EECF7C0B2 /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				BF1C68BD91C4907E3C359139 /* PBXTargetDependency */,
+			);
+			name = LahLahPDFMobileTests;
+			packageProductDependencies = (
+			);
+			productName = LahLahPDFMobileTests;
+			productReference = 5F48CA0B0818759475F61642 /* LahLahPDFMobileTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
 /* End PBXNativeTarget section */
 
 /* Begin PBXProject section */
@@ -189,6 +374,13 @@
 				TargetAttributes = {
 					8CC43C82D2AF7F0B2A4D09F5 = {
 						ProvisioningStyle = Automatic;
+					};
+					AABD2FA5BB702856D6BCE3C4 = {
+						DevelopmentTeam = GU9WTSTX9M;
+						ProvisioningStyle = Manual;
+					};
+					BE3DFB25A3EEB31E753CBDC8 = {
+						TestTargetID = AABD2FA5BB702856D6BCE3C4;
 					};
 				};
 			};
@@ -207,6 +399,9 @@
 			projectRoot = "";
 			targets = (
 				8CC43C82D2AF7F0B2A4D09F5 /* LahLahPDF */,
+				AABD2FA5BB702856D6BCE3C4 /* LahLahPDFMobile */,
+				F7E2B375408B4ED27E55569D /* LahLahPDFMobileTests */,
+				BE3DFB25A3EEB31E753CBDC8 /* LahLahPDFMobileUITests */,
 			);
 		};
 /* End PBXProject section */
@@ -220,9 +415,39 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		F9A47044FEACC8482315B3CA /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				B3F279BFED817859ADAD7FA3 /* Assets.xcassets in Resources */,
+				8F8D983F470042057088696A /* PrivacyInfo.xcprivacy in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
+		36CF9D6CA95F6C0355AB7E62 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CB4AFD5C29C622A638AA09D4 /* AppKitNames.swift in Sources */,
+				A260AAD7F04C02611A86E61C /* Brand.swift in Sources */,
+				28AAF619168B906C9A570D15 /* EditorModel.swift in Sources */,
+				1E587A58A0FDDCCA6368382D /* EditorPDFView.swift in Sources */,
+				DBD8ED51BCA628AF6DBCCFC3 /* EditorScreen.swift in Sources */,
+				009F93730468D0087B9FD76C /* Geometry.swift in Sources */,
+				5697206B6560E1F8BA6D11A2 /* InfoViews.swift in Sources */,
+				57537D5144FC31E2B33BD387 /* LahLahPDFMobileApp.swift in Sources */,
+				70026087AC9642013ED0D0DD /* LibraryStore.swift in Sources */,
+				0BB31BC3070EF14358BEA0B8 /* LibraryView.swift in Sources */,
+				51863350A85C634A68119FC5 /* PDFFileDocument.swift in Sources */,
+				7BC654F4FAC581E531F265C2 /* PDFFlattener.swift in Sources */,
+				875CBFB193D179FFF3523DCE /* Signature.swift in Sources */,
+				B0C360E90DF81E0704320DE9 /* SignaturesScreen.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 		A701CE833C7CD048B8320735 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
@@ -249,9 +474,72 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		B7FC6083821AFC4738D281D6 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				1D0716B01AADF9BAB1EB96DA /* SigningUITests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		DD1E7CF91AF6E13EECF7C0B2 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				DCCA4BD9C7005DE9AD36BA08 /* EditingTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXSourcesBuildPhase section */
 
+/* Begin PBXTargetDependency section */
+		35E32A548129446E4D811DAA /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AABD2FA5BB702856D6BCE3C4 /* LahLahPDFMobile */;
+			targetProxy = DAF0A50E3A605E277172C3ED /* PBXContainerItemProxy */;
+		};
+		BF1C68BD91C4907E3C359139 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AABD2FA5BB702856D6BCE3C4 /* LahLahPDFMobile */;
+			targetProxy = 94A6C1A79C107CA5C261C31C /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
 /* Begin XCBuildConfiguration section */
+		2F072D1DA57CDCB6D8923D8B /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.LahLahPDFMobileTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LahLah PDF.app/LahLah PDF";
+			};
+			name = Debug;
+		};
+		391D46DA0ED11F23ED075809 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.LahLahPDFMobileTests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/LahLah PDF.app/LahLah PDF";
+			};
+			name = Release;
+		};
 		4863B5B69C4FD0CD28FEE42F /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
@@ -319,15 +607,32 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_COMPILATION_MODE = wholemodule;
 				SWIFT_OPTIMIZATION_LEVEL = "-O";
 				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
+		799E1272337391D1A38A09AC /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.LahLahPDFMobileUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LahLahPDFMobile;
 			};
 			name = Release;
 		};
@@ -349,6 +654,46 @@
 				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.lahlahpdf;
 				PRODUCT_NAME = "LahLah PDF";
 				SDKROOT = macosx;
+			};
+			name = Debug;
+		};
+		B95A9B3FE2D2F47A85C2D58A /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = GU9WTSTX9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LahLahPDFMobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.lahlahpdf;
+				PRODUCT_NAME = "LahLah PDF";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		E0A5B12B26A0029687142D84 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				GENERATE_INFOPLIST_FILE = YES;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+					"@loader_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.LahLahPDFMobileUITests;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = LahLahPDFMobile;
 			};
 			name = Debug;
 		};
@@ -404,27 +749,77 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				MACOSX_DEPLOYMENT_TARGET = 14.0;
 				MARKETING_VERSION = 1.0.1;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_NAME = "$(TARGET_NAME)";
-				SDKROOT = macosx;
 				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
 				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
 				SWIFT_VERSION = 5.0;
 			};
 			name = Debug;
 		};
+		FBDC42723C5777CAFDC42D37 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Manual;
+				DEVELOPMENT_TEAM = GU9WTSTX9M;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = LahLahPDFMobile/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.lahlahpdf;
+				PRODUCT_NAME = "LahLah PDF";
+				SDKROOT = iphoneos;
+				SUPPORTS_MACCATALYST = NO;
+				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
+		4CC9224CA19EC1C0F3ABBD88 /* Build configuration list for PBXNativeTarget "LahLahPDFMobile" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				FBDC42723C5777CAFDC42D37 /* Debug */,
+				B95A9B3FE2D2F47A85C2D58A /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		5DDB428F46E35E28DF2B5735 /* Build configuration list for PBXNativeTarget "LahLahPDFMobileUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				E0A5B12B26A0029687142D84 /* Debug */,
+				799E1272337391D1A38A09AC /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
 		BDAC1ED911F2296AF9FAAD36 /* Build configuration list for PBXProject "LahLahPDF" */ = {
 			isa = XCConfigurationList;
 			buildConfigurations = (
 				F9F125127A016FEC3F75DA59 /* Debug */,
 				63002295B04A23454181B628 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E13293704141C2017EF56766 /* Build configuration list for PBXNativeTarget "LahLahPDFMobileTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				2F072D1DA57CDCB6D8923D8B /* Debug */,
+				391D46DA0ED11F23ED075809 /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Debug;

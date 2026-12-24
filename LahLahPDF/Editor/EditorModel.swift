@@ -18,16 +18,28 @@ enum EditorTool: Hashable {
     var hint: String? {
         switch self {
         case .select: return nil
-        case .highlight: return "Select text to highlight it"
-        case .underline: return "Select text to underline it"
-        case .strikeOut: return "Select text to strike it through"
-        case .text: return "Click on the page to add text"
-        case .note: return "Click on the page to add a note"
+        case .highlight: return Self.markupHint("highlight it")
+        case .underline: return Self.markupHint("underline it")
+        case .strikeOut: return Self.markupHint("strike it through")
+        case .text: return "\(Self.press) on the page to add text"
+        case .note: return "\(Self.press) on the page to add a note"
         case .draw: return "Drag to draw"
         case .rectangle: return "Drag to draw a rectangle"
-        case .placeSignature: return "Click where your signature should go · Esc to cancel"
+        case .placeSignature: return Self.placeHint
         }
     }
+}
+
+extension EditorTool {
+    #if os(macOS)
+    static let press = "Click"
+    static let placeHint = "Click where your signature should go · Esc to cancel"
+    static func markupHint(_ action: String) -> String { "Select text to \(action)" }
+    #else
+    static let press = "Tap"
+    static let placeHint = "Tap where your signature should go"
+    static func markupHint(_ action: String) -> String { "Drag across text to \(action)" }
+    #endif
 }
 
 struct TextRequest: Identifiable {
@@ -113,6 +125,7 @@ final class EditorModel {
         return false
     }
 
+    #if os(macOS)
     /// Saves a copy with every annotation burned into the page, so signatures can't be
     /// moved or removed. The open document stays editable.
     func exportFlattenedCopy() {
@@ -140,6 +153,7 @@ final class EditorModel {
     func printDocument() {
         pdfView?.print(with: NSPrintInfo.shared, autoRotate: true)
     }
+    #endif
 
     var pageCount: Int {
         _ = pagesVersion
@@ -237,8 +251,8 @@ final class EditorModel {
                 guard b.width > 0.5, b.height > 0.5 else { continue }
                 let ann = PDFAnnotation(bounds: b, forType: subtype, withProperties: nil)
                 ann.quadrilateralPoints = [
-                    NSValue(point: NSPoint(x: 0, y: b.height)), NSValue(point: NSPoint(x: b.width, y: b.height)),
-                    NSValue(point: NSPoint(x: 0, y: 0)), NSValue(point: NSPoint(x: b.width, y: 0)),
+                    Self.quadPoint(0, b.height), Self.quadPoint(b.width, b.height),
+                    Self.quadPoint(0, 0), Self.quadPoint(b.width, 0),
                 ]
                 ann.color = subtype == .highlight
                     ? NSColor(srgbRed: 1, green: 0.86, blue: 0.1, alpha: 0.55)
@@ -248,6 +262,14 @@ final class EditorModel {
         }
         undoManager?.endUndoGrouping()
         pdfView?.clearSelection()
+    }
+
+    private static func quadPoint(_ x: CGFloat, _ y: CGFloat) -> NSValue {
+        #if os(macOS)
+        NSValue(point: CGPoint(x: x, y: y))
+        #else
+        NSValue(cgPoint: CGPoint(x: x, y: y))
+        #endif
     }
 
     // MARK: - Text, notes and text replacement
@@ -421,15 +443,21 @@ final class EditorModel {
         insertPage(page, at: min(index + 1, pdf.pageCount), actionName: "Insert Blank Page")
     }
 
+    #if os(macOS)
     func insertPagesFromFiles(after index: Int) {
         let panel = NSOpenPanel()
         panel.allowedContentTypes = [.pdf]
         panel.allowsMultipleSelection = true
         panel.message = "Choose PDFs to insert after page \(index + 1)"
         guard panel.runModal() == .OK else { return }
+        insertPages(from: panel.urls, after: index)
+    }
+    #endif
+
+    func insertPages(from urls: [URL], after index: Int) {
         var at = min(index + 1, pdf.pageCount)
         undoManager?.beginUndoGrouping()
-        for url in panel.urls {
+        for url in urls {
             guard let source = PDFDocument(url: url) else {
                 errorMessage = "“\(url.lastPathComponent)” couldn't be opened as a PDF."
                 continue
@@ -447,6 +475,7 @@ final class EditorModel {
         undoManager?.endUndoGrouping()
     }
 
+    #if os(macOS)
     func exportPage(at index: Int) {
         guard let page = pdf.page(at: index)?.copy() as? PDFPage else { return }
         let out = PDFDocument()
@@ -457,6 +486,7 @@ final class EditorModel {
         guard panel.runModal() == .OK, let url = panel.url else { return }
         if !out.write(to: url) { errorMessage = "The page couldn't be saved." }
     }
+    #endif
 
     // MARK: - Search
 

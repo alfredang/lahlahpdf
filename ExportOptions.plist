@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>method</key><string>app-store-connect</string>
+	<key>teamID</key><string>GU9WTSTX9M</string>
+	<key>signingStyle</key><string>manual</string>
+	<!-- By SHA-1: two Apple Distribution certificates share one name on the build Mac. -->
+	<key>signingCertificate</key><string>D80A742FBC9E624C70CD20DB3CBC9713F27EEB3E</string>
+	<key>provisioningProfiles</key>
+	<dict><key>com.tertiaryinfotech.lahlahpdf</key><string>LahLah PDF App Store</string></dict>
+	<key>uploadSymbols</key><true/>
+	<key>manageAppVersionAndBuildNumber</key><false/>
+</dict>
+</plist>
