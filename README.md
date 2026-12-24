@@ -38,8 +38,10 @@ and can take a signature from your phone:
 - **Windows**: Electron + React, Mozilla pdf.js to render and pdf-lib to write (`windows/`), packaged
   like LahLah Drama with electron-builder as an NSIS installer.
 - **iPhone and iPad** (iOS 17+): native SwiftUI + PDFKit (`LahLahPDFMobile/`), sharing the PDF engine in
-  `LahLahPDF/Document` and `LahLahPDF/Editor` with the Mac app. Not on the App Store yet.
-- **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own project. Not on Google Play yet.
+  `LahLahPDF/Document` and `LahLahPDF/Editor` with the Mac app. Version 1.0.1 was sent
+  to App Review on 24 December 2026.
+- **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own project. Version 1.0.1 was
+  sent to Google Play review on 24 December 2026.
 
 Annotations are saved as standard PDF annotations (ink, highlight, underline, strikeout, free text,
 note, square), so a file signed on one platform opens and stays editable on the other, and in Acrobat,
