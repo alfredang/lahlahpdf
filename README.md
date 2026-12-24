@@ -40,8 +40,9 @@ and can take a signature from your phone:
 - **iPhone and iPad** (iOS 17+): native SwiftUI + PDFKit (`LahLahPDFMobile/`), sharing the PDF engine in
   `LahLahPDF/Document` and `LahLahPDF/Editor` with the Mac app. Version 1.0.1 was sent
   to App Review on 24 December 2026.
-- **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own project. Version 1.0.1 was
-  sent to Google Play review on 24 December 2026.
+- **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own repository,
+  [lahlahpdfapp_android](https://github.com/alfredang/lahlahpdfapp_android). Version 1.0.1 was sent
+  to Google Play review on 24 December 2026.
 
 Annotations are saved as standard PDF annotations (ink, highlight, underline, strikeout, free text,
 note, square), so a file signed on one platform opens and stays editable on the other, and in Acrobat,
@@ -96,7 +97,7 @@ gh release create vX.Y.Z dist/LahLah-PDF-mac.dmg --title "LahLah PDF X.Y.Z" --no
 
 The script needs `ASC_KEY_ID` and `ASC_ISSUER_ID` in a local, git-ignored `.env`, the matching
 `~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8`, and the *Developer ID Application* certificate
-in the login keychain. Keep the asset name `LahLah-PDF-mac.dmg` so the
+in a keychain on the search list (set `MAC_SIGN_ID` to its SHA-1 if two certificates share the name). Keep the asset name `LahLah-PDF-mac.dmg` so the
 `releases/latest/download/LahLah-PDF-mac.dmg` link above always serves the newest version.
 Bump `MARKETING_VERSION` in `project.yml` before each release.
 

@@ -5,7 +5,9 @@
 # ~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-ID="Developer ID Application: Alfred Ang (GU9WTSTX9M)"
+# Two certificates can share this name, and codesign then stops with "ambiguous":
+# set MAC_SIGN_ID to the certificate's SHA-1 to pick one.
+ID="${MAC_SIGN_ID:-Developer ID Application: Alfred Ang (GU9WTSTX9M)}"
 if [[ -f .env ]]; then set -a; source ./.env; set +a; fi
 : "${ASC_KEY_ID:?Set ASC_KEY_ID in .env}"
 : "${ASC_ISSUER_ID:?Set ASC_ISSUER_ID in .env}"
