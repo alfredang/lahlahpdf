@@ -7,6 +7,14 @@ struct PageSidebar: View {
     let editor: EditorModel
     @State private var selection: Int?
 
+    /// For example "Version 1.0.1 (3)".
+    private static let versionLabel: String = {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? ""
+        let build = info?["CFBundleVersion"] as? String ?? ""
+        return "Version \(short) (\(build))"
+    }()
+
     var body: some View {
         List(selection: $selection) {
             Section {
@@ -39,6 +47,7 @@ struct PageSidebar: View {
             if selection != index { selection = index }
         }
         .safeAreaInset(edge: .bottom) {
+            VStack(alignment: .leading, spacing: 8) {
             HStack {
                 Menu {
                     Button("Blank Page") { editor.insertBlankPage(after: editor.currentPageIndex) }
@@ -66,6 +75,10 @@ struct PageSidebar: View {
             }
             .buttonStyle(.borderless)
             .foregroundStyle(Brand.ink)
+            Text(Self.versionLabel)
+                .font(.caption2.monospacedDigit())
+                .foregroundStyle(Brand.muted)
+            }
             .padding(10)
             .background(Brand.sand)
             .overlay(alignment: .top) { Rectangle().fill(Brand.hairline).frame(height: 1) }

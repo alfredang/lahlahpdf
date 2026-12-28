@@ -28,6 +28,8 @@ targets:
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: LahLahPDF/Info.plist
         COMBINE_HIDPI_IMAGES: YES
+        # The Mac app's own build number; the iPhone and iPad app uses the shared one.
+        CURRENT_PROJECT_VERSION: "3"
     info:
       path: LahLahPDF/Info.plist
       properties:
