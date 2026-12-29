@@ -39,7 +39,7 @@ and can take a signature from your phone:
   like LahLah Drama with electron-builder as an NSIS installer.
 - **iPhone and iPad** (iOS 17+): native SwiftUI + PDFKit (`LahLahPDFMobile/`), sharing the PDF engine in
   `LahLahPDF/Document` and `LahLahPDF/Editor` with the Mac app. Version 1.0.1 was sent
-  to App Review on 24 December 2026.
+  to App Review on 24 December 2026, and again on 30 December 2026 with the screen recording Apple asked for.
 - **Android** (8+): Kotlin, Jetpack Compose and PDFBox, in its own repository,
   [lahlahpdfapp_android](https://github.com/alfredang/lahlahpdfapp_android). Version 1.0.1 was sent
   to Google Play review on 24 December 2026.
@@ -187,3 +187,5 @@ scripts/archive-ios.sh
 ```
 
 Store text is in `store/app-store.json`, screenshots in `store/screenshots/`, and release notes in `CHANGELOG.md`.
+The answers sent to App Review are in `store/app-review-reply.md`. `AppReviewTourUITests` records the walkthrough video on a
+real iPhone or iPad; it is skipped unless `APP_REVIEW_TOUR=1`, and it clears the app's library on that device.
