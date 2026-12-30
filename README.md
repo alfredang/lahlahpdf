@@ -88,29 +88,46 @@ On the page a signature becomes a standard PDF **ink annotation** (vector, reada
 Preview and browsers). It is an electronic signature image, not a certificate-based digital
 signature (PAdES).
 
-## Release a new DMG
+## Updates
+
+From version 1.1.0, the Mac and Windows apps update themselves. A new version is put in place when you quit, or
+straight away with **Restart to update**. Your version is shown in the window. Older versions do not have this, so
+install the newest one once by hand.
+
+## Release a new version
 
 ```bash
 ./scripts/package_mac.sh      # universal build → Developer ID sign → dist/LahLah-PDF-mac.dmg → notarize → staple
-gh release create vX.Y.Z dist/LahLah-PDF-mac.dmg --title "LahLah PDF X.Y.Z" --notes "…"
 ```
+
+Then publish the Mac and Windows files in one release:
+
+```bash
+scripts/package_mac.sh                         # dist/LahLah-PDF-mac.dmg and dist/appcast.xml
+gh run download <run id> -R alfredang/lahlahpdf -n LahLah-PDF-windows -D dist/windows   # from the green "Windows app" run of this commit
+gh release create vX.Y.Z dist/LahLah-PDF-mac.dmg dist/appcast.xml dist/windows/LahLah-PDF-windows.exe dist/windows/latest.yml --latest --title "…" --notes "…"
+```
+
+Installed apps read `appcast.xml` (Mac, [Sparkle](https://sparkle-project.org)) and `latest.yml` (Windows,
+electron-updater) from the latest release. **Always publish all four files together**, or the other computer's app
+finds no updates. Raise the Mac version **and build number** in `project.yml` and `version` in
+`windows/package.json`. The key that signs Mac updates is kept
+outside this repository, in `~/.config/tertiary/updates/` on the release Mac (one key for the Mac apps, one for LahLah Video and LahLah Drama). Never commit or print them. Without the key, installed apps refuse every later update, so keep a backup.
 
 The script needs `ASC_KEY_ID` and `ASC_ISSUER_ID` in a local, git-ignored `.env`, the matching
 `~/.appstoreconnect/private_keys/AuthKey_<ASC_KEY_ID>.p8`, and the *Developer ID Application* certificate
 in a keychain on the search list (set `MAC_SIGN_ID` to its SHA-1 if two certificates share the name). Keep the asset name `LahLah-PDF-mac.dmg` so the
 `releases/latest/download/LahLah-PDF-mac.dmg` link above always serves the newest version.
-Bump `MARKETING_VERSION` in `project.yml` before each release.
 
 To change the app icon, edit `scripts/icon/make_icon.swift`, run `swift scripts/icon/make_icon.swift`,
 then `npm run icons` in `windows/` so both apps share it.
 
-## Release a new Windows installer
+## Build the Windows installer
 
 ```bash
 cd windows
 npm ci
 npm run dist:win              # → windows/release/LahLah-PDF-windows.exe (x64 NSIS, unsigned)
-gh release upload vX.Y.Z release/LahLah-PDF-windows.exe --clobber
 ```
 
 `dist:win` runs the full build (pdf.js assets, type check, Vite, esbuild) first, and can run on macOS.

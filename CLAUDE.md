@@ -49,6 +49,7 @@ npm run dist:win              # windows/release/LahLah-PDF-windows.exe
 
 - Colours are centralised in `LahLahPDF/Support/Brand.swift` (warm sand, dark ink, one ember accent, light appearance only). Use `Brand` tokens.
 - App icon: edit `scripts/icon/make_icon.swift`, run `swift scripts/icon/make_icon.swift`, then `npm run icons` in `windows/`.
-- Before a release, bump `MARKETING_VERSION` in `project.yml` and `version` in `windows/package.json`. Release notes go in `CHANGELOG.md`. App Store text is in `store/app-store.json`, screenshots in `store/screenshots/`.
+- The apps update themselves from the latest release, so every release carries four files together: DMG, `appcast.xml`, EXE and `latest.yml`. README › Release a new version has the commands and where the signing key is.
+- Before a release, bump the Mac version and build number in `project.yml` and `version` in `windows/package.json`. Release notes go in `CHANGELOG.md`. App Store text is in `store/app-store.json`, screenshots in `store/screenshots/`.
 - Paired Android app: `../../Android/lahlahpdfapp`. Both apps must stay at the same features and version.
 - ASC credentials (`ASC_KEY_ID`, `ASC_ISSUER_ID`) live in a gitignored `.env`.

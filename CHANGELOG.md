@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.1.0] — 2026-12-31 (Mac and Windows)
+
+- LahLah PDF keeps itself up to date: a new version is put in place when you quit, or straight away with **Restart to update**
+- The version is shown in the window
+- Install this version once by hand. From here on, updates arrive by themselves
+
 ## [1.0.1] — 2026-12-24
 
 - First release of LahLah PDF for iPhone and iPad
