@@ -1,0 +1,49 @@
+name: Windows app
+
+# Builds the Windows installer, installs it and lets the installed app update itself on a real Windows machine.
+# The artifact LahLah-PDF-windows holds the installer that passed and its latest.yml: attach both to the release.
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, "release-test/**"]
+    paths: ["windows/**", ".github/workflows/windows.yml"]
+
+permissions:
+  contents: read
+
+jobs:
+  installer:
+    runs-on: windows-latest
+    timeout-minutes: 45
+    defaults:
+      run:
+        working-directory: windows
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: windows/package-lock.json
+      - run: npm ci
+      - run: npm test
+      - run: npm run dist:win
+      - name: Install it the way a person would
+        run: |
+          Start-Process release/LahLah-PDF-windows.exe -ArgumentList '/S' -Wait
+          $exe = "$env:LOCALAPPDATA\Programs\lahlah-pdf\LahLah PDF.exe"
+          if (!(Test-Path $exe)) { Get-ChildItem "$env:LOCALAPPDATA\Programs" -Recurse -Depth 2; exit 1 }
+          "APP_EXE=$exe" >> $env:GITHUB_ENV
+      - name: Let the installed app update itself to a newer build
+        run: |
+          npx electron-builder --win --publish never "-c.extraMetadata.version=99.0.0" "-c.directories.output=release-next"
+          if ($LASTEXITCODE) { exit 1 }
+          node tests/update.mjs "$env:APP_EXE" release-next
+      - uses: actions/upload-artifact@v4
+        with:
+          name: LahLah-PDF-windows
+          path: |
+            windows/release/LahLah-PDF-windows.exe
+            windows/release/latest.yml
+          if-no-files-found: error

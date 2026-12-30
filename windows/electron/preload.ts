@@ -1,6 +1,7 @@
 // The only bridge between the sandboxed window and the main process. Bundled as CommonJS
 // (sandboxed preloads cannot be ES modules).
 import { contextBridge, ipcRenderer, webUtils } from "electron";
+import type { UpdateInfo } from "../shared/appUpdate";
 
 export interface OpenedFile {
   path: string;
@@ -23,6 +24,8 @@ const api = {
   print: (): Promise<boolean> => ipcRenderer.invoke("win:print"),
   recent: (): Promise<{ path: string; name: string; folder: string }[]> => ipcRenderer.invoke("app:recent"),
   info: (): Promise<{ version: string; platform: string; signaturesFolder: string }> => ipcRenderer.invoke("app:info"),
+  updateState: (): Promise<UpdateInfo> => ipcRenderer.invoke("update:state"),
+  updateInstall: (): Promise<void> => ipcRenderer.invoke("update:install"),
   openExternal: (url: string): Promise<void> => ipcRenderer.invoke("app:open-external", url),
   defaultAppSettings: (): Promise<void> => ipcRenderer.invoke("app:default-app"),
   showSignaturesFolder: (): Promise<void> => ipcRenderer.invoke("app:show-folder", "signatures"),
@@ -33,7 +36,7 @@ const api = {
   stopPhone: (): Promise<void> => ipcRenderer.invoke("phone:stop"),
   /** The path of a file dropped on the window. */
   pathForFile: (file: File): string => webUtils.getPathForFile(file),
-  on(channel: "menu" | "doc:load" | "phone:signature", cb: (payload: unknown) => void): () => void {
+  on(channel: "menu" | "doc:load" | "phone:signature" | "update", cb: (payload: unknown) => void): () => void {
     const fn = (_e: unknown, payload: unknown) => cb(payload);
     ipcRenderer.on(channel, fn);
     return () => ipcRenderer.removeListener(channel, fn);

@@ -2,6 +2,8 @@ import SwiftUI
 
 @main
 struct LahLahPDFApp: App {
+    init() { AppUpdates.shared.start() }
+
     var body: some Scene {
         DocumentGroup(newDocument: { PDFFileDocument() }) { file in
             DocumentWindow(document: file.document, fileURL: file.fileURL)
@@ -44,6 +46,7 @@ struct AppCommands: Commands {
     @FocusedValue(\.editor) private var editor
 
     var body: some Commands {
+        CommandGroup(after: .appInfo) { UpdateCommands() }
         CommandGroup(after: .newItem) {
             OpenWindowButton(title: "Combine PDFs…", windowID: WindowID.combine)
                 .keyboardShortcut("m", modifiers: [.command, .shift])

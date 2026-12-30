@@ -1,4 +1,28 @@
 // LahLah family look: warm sand paper, dark ink, one ember accent.
+import { useEffect, useState } from "react";
+import type { UpdateInfo } from "../shared/appUpdate";
+import { api } from "./api";
+
+/** "Version 1.1.0 for Windows", with the restart button once a newer version is downloaded. */
+export function VersionLine() {
+  const [version, setVersion] = useState("");
+  const [update, setUpdate] = useState<UpdateInfo | null>(null);
+  useEffect(() => {
+    void api.info().then((i) => setVersion(i.version));
+    void api.updateState().then(setUpdate);
+    return api.on("update", (info) => setUpdate(info as UpdateInfo));
+  }, []);
+  return (
+    <div className="version-line">
+      {update?.status === "ready" && (
+        <button className="link-btn" onClick={() => void api.updateInstall()}>
+          Restart to update to {update.version}
+        </button>
+      )}
+      <span className="muted small">Version {version} for Windows</span>
+    </div>
+  );
+}
 export function LahLahMark({ size = 28 }: { size?: number }) {
   return (
     <svg className="lahlah-mark" width={size} height={size} viewBox="0 0 32 32" aria-hidden="true">

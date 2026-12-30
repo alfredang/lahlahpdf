@@ -13,7 +13,9 @@ import { fileURLToPath } from "node:url";
 import { BrowserWindow, Menu, app, dialog, ipcMain, protocol, shell, type IpcMainInvokeEvent, type MenuItemConstructorOptions } from "electron";
 import QRCode from "qrcode";
 import { startPhoneServer, type PhoneSession } from "./phoneServer";
+import { DOWNLOAD_PAGE, updateText } from "../shared/appUpdate";
 import { SignatureStore } from "./signatureStore";
+import { createUpdates } from "./updates";
 
 const NAME = "LahLah PDF";
 const REPO = "https://github.com/alfredang/lahlahpdf";
@@ -44,6 +46,43 @@ const windows = new Map<number, WinState>(); // by webContents id
 let signatures: SignatureStore;
 let readyToOpen = false;
 const queued: string[] = []; // files handed to the app before it was ready
+
+// ---------- Updates ----------
+
+const updateFile = () => path.join(app.getPath("userData"), "updates.json");
+function autoUpdate(): boolean {
+  try {
+    return JSON.parse(fs.readFileSync(updateFile(), "utf8")).auto !== false;
+  } catch {
+    return true;
+  }
+}
+const { updates, info: updateInfo } = createUpdates({
+  auto: autoUpdate,
+  changed: (info) => {
+    for (const s of windows.values()) if (!s.win.isDestroyed()) s.win.webContents.send("update", info);
+  },
+});
+
+/** Help › Check for Updates…: checks and says how it went. */
+async function checkForUpdates() {
+  await updates.check();
+  const { status } = updates.state;
+  const action = status === "ready" ? "Restart to Update" : status === "available" ? "Download and Install" : status === "error" ? "Open the Download Page" : null;
+  const { response } = await dialog.showMessageBox({
+    type: status === "error" ? "warning" : "info",
+    title: NAME,
+    message: updateText(updates.state),
+    detail: `This is version ${app.getVersion()}.${status === "downloading" ? " You can keep working. Restart to update appears when it is ready." : ""}`,
+    buttons: action ? [action, "Not Now"] : ["OK"],
+    cancelId: action ? 1 : 0,
+    noLink: true,
+  });
+  if (!action || response !== 0) return;
+  if (status === "ready") updates.install();
+  else if (status === "available") void updates.download();
+  else void shell.openExternal(DOWNLOAD_PAGE);
+}
 
 // ---------- Files ----------
 
@@ -145,7 +184,7 @@ function createWindow(file: string | null = null): BrowserWindow {
     else if (choice === 1) {
       state.forceClose = true;
       win.close();
-    }
+    } else updates.stayed();
   });
   win.on("closed", () => {
     state.phone?.stop();
@@ -283,6 +322,8 @@ function registerIpc() {
 
   ipcMain.handle("app:recent", () => readRecent().map((p) => ({ path: p, name: path.basename(p), folder: path.dirname(p) })));
   ipcMain.handle("app:info", () => ({ version: app.getVersion(), platform: process.platform, signaturesFolder: signatures.folder }));
+  ipcMain.handle("update:state", () => updateInfo());
+  ipcMain.handle("update:install", () => updates.install());
   ipcMain.handle("app:open-external", (_e, url: string) => {
     if (/^https:\/\//i.test(url)) void shell.openExternal(url);
   });
@@ -402,7 +443,18 @@ function buildMenu() {
         { label: "Open Signatures Folder", click: () => void shell.openPath(signatures.folder) },
         { type: "separator" },
         { label: "LahLah PDF on GitHub", click: () => void shell.openExternal(REPO) },
-        { label: "Download Latest Version", click: () => void shell.openExternal(`${REPO}/releases/latest`) },
+        { type: "separator" },
+        { label: "Check for Updates…", click: () => void checkForUpdates() },
+        {
+          label: "Update Automatically",
+          type: "checkbox",
+          checked: autoUpdate(),
+          click: (item) => {
+            fs.writeFileSync(updateFile(), JSON.stringify({ auto: item.checked }));
+            updates.autoChanged();
+          },
+        },
+        { type: "separator" },
         {
           label: "About LahLah PDF",
           click: () =>
@@ -498,6 +550,7 @@ if (!app.requestSingleInstanceLock()) {
       const files = [...queued, ...pdfArgs(process.argv)];
       if (files.length) openFiles(files);
       else createWindow();
+      updates.start();
       smokeShot();
     })
     .catch((e) => {

@@ -7,13 +7,7 @@ struct PageSidebar: View {
     let editor: EditorModel
     @State private var selection: Int?
 
-    /// For example "Version 1.0.1 (3)".
-    private static let versionLabel: String = {
-        let info = Bundle.main.infoDictionary
-        let short = info?["CFBundleShortVersionString"] as? String ?? ""
-        let build = info?["CFBundleVersion"] as? String ?? ""
-        return "Version \(short) (\(build))"
-    }()
+    @ObservedObject private var updates = AppUpdates.shared
 
     var body: some View {
         List(selection: $selection) {
@@ -75,7 +69,12 @@ struct PageSidebar: View {
             }
             .buttonStyle(.borderless)
             .foregroundStyle(Brand.ink)
-            Text(Self.versionLabel)
+            if let ready = updates.ready {
+                Button("Restart to update to \(ready)") { updates.restart() }
+                    .font(.caption)
+                    .foregroundStyle(Brand.emberInk)
+            }
+            Text(AppUpdates.versionLabel)
                 .font(.caption2.monospacedDigit())
                 .foregroundStyle(Brand.muted)
             }

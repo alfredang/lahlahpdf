@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		009F93730468D0087B9FD76C /* Geometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 344E04735976DF16E6EF57D9 /* Geometry.swift */; };
 		0BB31BC3070EF14358BEA0B8 /* LibraryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 51F22CACE20DADDFB16CC656 /* LibraryView.swift */; };
+		0BCC628135EC5FE32CCBB82C /* AppUpdates.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7A265A56A7CD2586F722DE38 /* AppUpdates.swift */; };
 		19D1DEF7EE21D7A5EB65500E /* TextAnnotationSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = 15B577D2F01AEC60DD807BE1 /* TextAnnotationSheet.swift */; };
 		1D0716B01AADF9BAB1EB96DA /* SigningUITests.swift in Sources */ = {isa = PBXBuildFile; fileRef = A93656F0115AD282155314BD /* SigningUITests.swift */; };
 		1E587A58A0FDDCCA6368382D /* EditorPDFView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 88DA2E224725A4117CCB7E71 /* EditorPDFView.swift */; };
@@ -31,6 +32,7 @@
 		7BF8195739BF8835AFDF1B38 /* CombineView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 94ACD00ED1A8B07520EBD220 /* CombineView.swift */; };
 		875CBFB193D179FFF3523DCE /* Signature.swift in Sources */ = {isa = PBXBuildFile; fileRef = D531DC4C14BAA69D9FD4B40B /* Signature.swift */; };
 		8F8D983F470042057088696A /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = 22D1614A7181DA2235570BCF /* PrivacyInfo.xcprivacy */; };
+		9601052C01D3EBE264A00B2A /* Sparkle in Frameworks */ = {isa = PBXBuildFile; productRef = A9D66CB39C8ED1C0783825AF /* Sparkle */; };
 		970EE25D068DD82A98E87A21 /* LahLahPDFApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 76509B206509DDE4B6EB1209 /* LahLahPDFApp.swift */; };
 		A260AAD7F04C02611A86E61C /* Brand.swift in Sources */ = {isa = PBXBuildFile; fileRef = BDF5670E36CCDE9A136D3F28 /* Brand.swift */; };
 		A6D0245A47F7F3186EA80EF2 /* PhoneSignaturePage.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6B923721D4EF0ABBC269068F /* PhoneSignaturePage.swift */; };
@@ -86,6 +88,7 @@
 		76509B206509DDE4B6EB1209 /* LahLahPDFApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LahLahPDFApp.swift; sourceTree = "<group>"; };
 		7770A65D48552262AC3015B0 /* EditorPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPDFView.swift; sourceTree = "<group>"; };
 		777B48C2CA6B1B2A3FDDB8EA /* PhoneSignatureServer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PhoneSignatureServer.swift; sourceTree = "<group>"; };
+		7A265A56A7CD2586F722DE38 /* AppUpdates.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppUpdates.swift; sourceTree = "<group>"; };
 		84D23179FD1EA249BBC37A01 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		84FAC21A5FD825B82C1B8887 /* EditingTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditingTests.swift; sourceTree = "<group>"; };
 		88DA2E224725A4117CCB7E71 /* EditorPDFView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = EditorPDFView.swift; sourceTree = "<group>"; };
@@ -107,6 +110,17 @@
 		EF39BA4D108C803157E54D8D /* LocalNetwork.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocalNetwork.swift; sourceTree = "<group>"; };
 		F596D25D27945A7226DA61E3 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 /* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		4740A79BA51C03F3FA194350 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				9601052C01D3EBE264A00B2A /* Sparkle in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
 		0422610F532D655681E419D9 /* Editor */ = {
@@ -283,6 +297,7 @@
 		C7211F694D318B26F2ED5649 /* Support */ = {
 			isa = PBXGroup;
 			children = (
+				7A265A56A7CD2586F722DE38 /* AppUpdates.swift */,
 				BDF5670E36CCDE9A136D3F28 /* Brand.swift */,
 				344E04735976DF16E6EF57D9 /* Geometry.swift */,
 				EF39BA4D108C803157E54D8D /* LocalNetwork.swift */,
@@ -300,6 +315,7 @@
 			buildPhases = (
 				A701CE833C7CD048B8320735 /* Sources */,
 				4C75CD8E7A8847E869FBCBB3 /* Resources */,
+				4740A79BA51C03F3FA194350 /* Frameworks */,
 			);
 			buildRules = (
 			);
@@ -307,6 +323,7 @@
 			);
 			name = LahLahPDF;
 			packageProductDependencies = (
+				A9D66CB39C8ED1C0783825AF /* Sparkle */,
 			);
 			productName = LahLahPDF;
 			productReference = B451CA0B8DECEF59FA76054E /* LahLahPDF.app */;
@@ -396,6 +413,9 @@
 			);
 			mainGroup = 5BAA32122D7B43CB72EFED09;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+				951C3CF9973A6DFEA987AE74 /* XCRemoteSwiftPackageReference "Sparkle" */,
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 8A0830612E4CC53C4081BF67 /* Products */;
 			projectDirPath = "";
@@ -455,6 +475,7 @@
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				0BCC628135EC5FE32CCBB82C /* AppUpdates.swift in Sources */,
 				6BBCA417CC7F79A820A8B84A /* Brand.swift in Sources */,
 				7BF8195739BF8835AFDF1B38 /* CombineView.swift in Sources */,
 				E56AE3BC7D759964F1B257A0 /* DocumentWindow.swift in Sources */,
@@ -552,7 +573,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LahLahPDF/Info.plist;
@@ -560,6 +581,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.lahlahpdf;
 				PRODUCT_NAME = "LahLah PDF";
 				SDKROOT = macosx;
@@ -649,7 +671,7 @@
 				CODE_SIGN_IDENTITY = "-";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 3;
+				CURRENT_PROJECT_VERSION = 4;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = NO;
 				INFOPLIST_FILE = LahLahPDF/Info.plist;
@@ -657,6 +679,7 @@
 					"$(inherited)",
 					"@executable_path/../Frameworks",
 				);
+				MARKETING_VERSION = 1.1.0;
 				PRODUCT_BUNDLE_IDENTIFIER = com.tertiaryinfotech.lahlahpdf;
 				PRODUCT_NAME = "LahLah PDF";
 				SDKROOT = macosx;
@@ -840,6 +863,25 @@
 			defaultConfigurationName = Debug;
 		};
 /* End XCConfigurationList section */
+
+/* Begin XCRemoteSwiftPackageReference section */
+		951C3CF9973A6DFEA987AE74 /* XCRemoteSwiftPackageReference "Sparkle" */ = {
+			isa = XCRemoteSwiftPackageReference;
+			repositoryURL = "https://github.com/sparkle-project/Sparkle";
+			requirement = {
+				kind = exactVersion;
+				version = 2.11.2;
+			};
+		};
+/* End XCRemoteSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		A9D66CB39C8ED1C0783825AF /* Sparkle */ = {
+			isa = XCSwiftPackageProductDependency;
+			package = 951C3CF9973A6DFEA987AE74 /* XCRemoteSwiftPackageReference "Sparkle" */;
+			productName = Sparkle;
+		};
+/* End XCSwiftPackageProductDependency section */
 	};
 	rootObject = 93C860D176446C906354FEA5 /* Project object */;
 }

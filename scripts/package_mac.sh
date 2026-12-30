@@ -21,6 +21,12 @@ xcodebuild -project LahLahPDF.xcodeproj -scheme LahLahPDF -configuration Release
 APP="build/ddr/Build/Products/Release/LahLah PDF.app"
 [[ -d "$APP" ]] || { echo "Build failed: $APP missing"; exit 1; }
 # Notarization needs hardened runtime, a secure timestamp and no debug entitlements.
+# Sparkle's own programs first, from the inside out: notarization refuses anything not signed by us.
+SPARKLE="$APP/Contents/Frameworks/Sparkle.framework"
+for part in XPCServices/Downloader.xpc XPCServices/Installer.xpc Autoupdate Updater.app; do
+  codesign --force --options runtime --timestamp --preserve-metadata=entitlements --sign "$ID" "$SPARKLE/Versions/B/$part"
+done
+codesign --force --options runtime --timestamp --sign "$ID" "$SPARKLE"
 codesign --force --options runtime --timestamp \
   --entitlements LahLahPDF/LahLahPDF.entitlements --sign "$ID" "$APP"
 codesign --verify --deep --strict "$APP"
@@ -38,3 +44,7 @@ xcrun notarytool submit "$DMG" "${KEY[@]}" --wait
 xcrun stapler staple "$DMG"
 spctl -a -vv -t open --context context:primary-signature "$DMG"
 shasum -a 256 "$DMG"
+
+# What installed apps read to update themselves. It belongs on the same release as the DMG, tagged v<version>, and
+# the DMG must not change after this: the signature is of this exact file.
+scripts/make_appcast.sh "LahLah PDF" lahlahpdf "$APP" "$DMG"

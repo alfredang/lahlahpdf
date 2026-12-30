@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import type { PageInfo } from "../shared/types";
 import { StaticAnnotations } from "./AnnotationLayer";
 import type { Editor } from "./editor";
-import { BrandHeader } from "./brand";
+import { BrandHeader, VersionLine } from "./brand";
 import { Menu, MenuItem, MenuSeparator, useContextMenu } from "./menu";
 import type { PdfJsPage } from "./pdfjs";
 import { makeViewport, shownSize } from "./viewport";
@@ -147,6 +147,7 @@ export function Sidebar({ editor }: { editor: Editor }) {
           <Trash2 size={16} />
         </button>
       </div>
+      <VersionLine />
       {menu.state && (
         <Menu at={menu.state.at} onClose={menu.close}>
           <MenuItem icon={<RotateCcw size={15} />} disabled={readOnly} onClick={() => editor.rotatePage(menu.state!.value, -90)}>

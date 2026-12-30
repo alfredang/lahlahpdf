@@ -26,5 +26,6 @@ xcuserdata/
 # Windows (Electron) build output and dependencies
 windows/node_modules/
 windows/release/
+windows/release-next/
 windows/app-dist/
 windows/public/pdfjs/

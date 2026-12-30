@@ -32,7 +32,7 @@ import { useEffect, useRef, useState, type ReactNode } from "react";
 import type { OpenedFile } from "./api";
 import { api } from "./api";
 import { css } from "./AnnotationLayer";
-import { BrandHeader, LahLahMark } from "./brand";
+import { BrandHeader, LahLahMark, VersionLine } from "./brand";
 import { CombineDialog, SignatureDialog, Sheet, TextDialog } from "./dialogs";
 import { PALETTE, TOOL_HINT, useEditor, type Editor, type Tool } from "./editor";
 import { Menu, MenuHeading, MenuItem, MenuSeparator } from "./menu";
@@ -423,6 +423,7 @@ function Welcome({ editor }: { editor: Editor }) {
             </button>
           )}
         </div>
+        <VersionLine />
       </div>
     </div>
   );
