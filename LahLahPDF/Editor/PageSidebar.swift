@@ -70,7 +70,10 @@ struct PageSidebar: View {
             .buttonStyle(.borderless)
             .foregroundStyle(Brand.ink)
             if let ready = updates.ready {
-                Button("Restart to update to \(ready)") { updates.restart() }
+                Text("New version \(ready) is available.")
+                    .font(.caption)
+                    .foregroundStyle(Brand.ink)
+                Button("Restart to update") { updates.restart() }
                     .font(.caption)
                     .foregroundStyle(Brand.emberInk)
             }

@@ -15,9 +15,12 @@ export function VersionLine() {
   return (
     <div className="version-line">
       {update?.status === "ready" && (
-        <button className="link-btn" onClick={() => void api.updateInstall()}>
-          Restart to update to {update.version}
-        </button>
+        <>
+          <span className="small">New version {update.version} is available.</span>
+          <button className="link-btn" onClick={() => void api.updateInstall()}>
+            Restart to update
+          </button>
+        </>
       )}
       <span className="muted small">Version {version} for Windows</span>
     </div>
