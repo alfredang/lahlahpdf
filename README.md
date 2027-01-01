@@ -8,7 +8,7 @@
 
 [![Download for Mac](https://img.shields.io/badge/Download-macOS%20(.dmg)-1c1b19?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/alfredang/lahlahpdf/releases/latest/download/LahLah-PDF-mac.dmg) [![Download for Windows](https://img.shields.io/badge/Download-Windows%20(.exe)-405ccc?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/alfredang/lahlahpdf/releases/latest/download/LahLah-PDF-windows.exe)
 
-![macOS 14+](https://img.shields.io/badge/macOS-14%2B-e8743b) ![Universal](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-e8743b) ![Notarized](https://img.shields.io/badge/Apple-notarized-1f7a4d) ![Swift](https://img.shields.io/badge/SwiftUI-PDFKit-405ccc) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-405ccc) ![Electron](https://img.shields.io/badge/Electron-pdf.js-405ccc)
+[![Latest version](https://img.shields.io/github/v/release/alfredang/LahLahPDF?label=latest%20version&color=e8743b)](https://github.com/alfredang/LahLahPDF/releases/latest) ![macOS 14+](https://img.shields.io/badge/macOS-14%2B-e8743b) ![Universal](https://img.shields.io/badge/Apple%20silicon%20%2B%20Intel-universal-e8743b) ![Notarized](https://img.shields.io/badge/Apple-notarized-1f7a4d) ![Swift](https://img.shields.io/badge/SwiftUI-PDFKit-405ccc) ![Windows 10/11](https://img.shields.io/badge/Windows-10%20%2F%2011-405ccc) ![Electron](https://img.shields.io/badge/Electron-pdf.js-405ccc)
 
 <br>
 
@@ -89,6 +89,8 @@ Preview and browsers). It is an electronic signature image, not a certificate-ba
 signature (PAdES).
 
 ## Updates
+
+[![Latest version](https://img.shields.io/github/v/release/alfredang/LahLahPDF?label=latest%20version&color=e8743b)](https://github.com/alfredang/LahLahPDF/releases/latest)
 
 From version 1.1.0, the Mac and Windows apps update themselves. A new version is put in place when you quit, or
 straight away with **Restart to update**. Your version is shown in the window. Older versions do not have this, so
